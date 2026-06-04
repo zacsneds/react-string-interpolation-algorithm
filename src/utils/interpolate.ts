@@ -8,7 +8,7 @@
  * @returns The interpolated string with tokens replaced by their values
  */
 export function interpolate(template: string, values: Record<string, string>): string {
-  return template.replace(/\[\[|\]\]|\[([^\]]+)\]/g, (match) => {
+  return template.replace(/\[\[|\]\]|\[([^\]]*)\]/g, (match) => {
     if (match === '[[') return '[';
     if (match === ']]') return ']';
     const key = match.slice(1, -1);
